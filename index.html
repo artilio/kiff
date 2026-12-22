@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiff</title>
+<meta name="claude:search" content="Kiff, un réseau social entre amis pour découvrir des sons Apple Music et donner son avis. On partage une chanson, on met des étoiles, on commente ou on cite une parole, et chacun a un profil avec posts, playlist et découvertes. Fond blanc et rose, dans l'esprit d'une app de musique de 2015.">
+<meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kiff">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
+<style>
+@font-face{font-family:Kiffy;src:url(kiff.woff2) format("woff2");font-display:block}.kf{font-family:Kiffy,Georgia,serif;font-weight:400;color:var(--pk)}
+:root{color-scheme:light;--p:#e0114a;--pk:#ff2d55;--ink:#111;--g:#6d6d72;--l:#e6e6ea;--f:#f5f5f7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.4 -apple-system,"SF Pro Text","Helvetica Neue",Inter,Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;min-height:44px}
+input,textarea{width:100%;background:var(--f);border:1px solid transparent;border-radius:10px;padding:11px 12px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--pk);outline:0}:focus-visible{outline:2px solid var(--pk);outline-offset:2px}
+h1,h2,h3,p{margin:0}h1{font-size:19px;font-weight:600}h1.kf{font-size:27px;line-height:1}.au h2.kf{font-size:44px;line-height:1.1}h2{font-size:22px;font-weight:600;letter-spacing:-.01em}h3{font-size:17px;font-weight:600}
+svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.w{max-width:600px;margin:auto;padding-inline:16px}.g{color:var(--g)}.s{font-size:14px}.pk{color:var(--p)}
+.cta{background:var(--p);color:#fff;border-radius:10px;font-weight:600;padding:0 18px;width:100%;min-height:48px}.cta:disabled{opacity:.5}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--l)}
+header .w{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;height:50px;text-align:center}
+#back{justify-self:start;color:var(--p);display:flex;align-items:center}#inv{justify-self:end;color:var(--p)}
+#brand{display:flex;align-items:center;justify-content:center;gap:8px}
+#demo{background:#fff0f3;color:#8a0a2e;font-size:14px;padding:8px 0}
+#app{padding-bottom:150px}
+</style>
+<header><div class="w"><button id="back" aria-label="Retour" hidden><svg width="24" height="24" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><span></span><div id="brand"><svg width="26" height="26" viewBox="0 0 64 64" style="stroke:none" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#ff2d55"/><text x="31" y="47" text-anchor="middle" font-family="Kiffy,Georgia,serif" font-size="46" fill="#fff">K</text></svg><h1 id="ttl" class="kf">Kiff</h1></div><button id="inv" class="s">Inviter</button></div></header>
+<div id="demo" hidden><div class="w">Aperçu : amis et avis inventés. Rien n’est enregistré et les pochettes apparaîtront sur le vrai site.</div></div>
+<main id="app" class="w"><p class="g" style="padding:32px 0">Chargement…</p></main>
+<style>
+.po{padding:14px 0 6px;border-bottom:1px solid var(--l)}
+.hd{display:flex;align-items:center;gap:10px}.hd b{font-weight:600}
+.av{flex:none;width:38px;height:38px;border-radius:50%;background:#ffe3e9;color:#a30d38;display:grid;place-items:center;font-weight:600}
+.lk{min-height:0;text-align:left;overflow-wrap:anywhere}
+.tx{margin:8px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.so{display:flex;align-items:center;gap:12px;width:100%}
+.so .in{flex:1;text-align:left;min-height:56px}.so .in>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.so.ca{position:relative;isolation:isolate;overflow:hidden;background:var(--f);border-radius:12px;padding:8px}
+.bgc{position:absolute;inset:0;z-index:-1}.bgc img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:blur(5px) brightness(.85);transform:scale(1.08)}.bgc::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000000b8,#00000085 60%,#0000004d)}
+.so.ca:has(.bgc) .in,.so.ca:has(.bgc) .in .g{color:#fff;text-shadow:0 1px 3px #000a}.so.ca:has(.bgc) .in .pk{color:#ffb3c4}
+.cv{position:relative;flex:none;width:56px;height:56px;border-radius:6px;overflow:hidden;background:#ececf0;color:#a9a9b2;display:grid;place-items:center;min-height:0}
+.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cv i{position:absolute;inset:auto 4px 4px auto;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--p);display:grid;place-items:center;box-shadow:0 1px 3px #0003}
+.cv i svg{width:12px;height:12px;fill:currentColor;stroke:none}
+.ac{display:flex;gap:22px;align-items:center}.ac button{display:flex;align-items:center;gap:6px;color:var(--g);font-size:14px}
+.ac [aria-pressed=true]{color:var(--p)}.ac .h[aria-pressed=true] svg{fill:currentColor}.ac .x{margin-left:auto}
+.ev{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--l);font-size:15px}.ev .cv{width:44px;height:44px}.ev .av{width:30px;height:30px;font-size:14px}.ev div{flex:1;overflow-wrap:anywhere}
+.st{color:var(--p);letter-spacing:1px;white-space:nowrap}.st em{color:#c9c9cf;font-style:normal}
+.seg{display:flex;border:1px solid var(--p);border-radius:8px;overflow:hidden;margin:16px 0 8px}.seg button{flex:1;font-size:14px;min-height:36px;color:var(--p);border-left:1px solid var(--p)}.seg button:first-child{border:0}.seg [aria-pressed=true]{background:var(--p);color:#fff}
+.li{display:flex;align-items:center;gap:10px;padding:4px 0}.li .n{width:22px;text-align:center;color:var(--g);flex:none}.li .so{flex:1}
+.pf{display:flex;align-items:center;gap:16px;padding:22px 0 4px}.pf .av{width:76px;height:76px;font-size:32px}
+.fr{display:flex;gap:16px;overflow-x:auto;padding:12px 0 6px}.fr button{flex:none;width:68px;text-align:center;font-size:13px}.fr button .av{display:grid;width:56px;height:56px;margin:0 auto 6px;font-size:22px}.fr span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.em{padding:36px 0;text-align:center;color:var(--g)}.em .cta{max-width:260px;margin:16px auto 0;display:block}
+h2.k{margin-top:24px}
+.big{width:min(260px,68vw);height:auto;aspect-ratio:1;margin:24px auto 16px;border-radius:10px;box-shadow:0 8px 30px #0002;display:grid}.big svg{width:64px;height:64px}
+.ce{text-align:center;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.two button,.two a{border:1px solid var(--p);color:var(--p);border-radius:10px;font-weight:600;font-size:15px;display:grid;place-items:center;min-height:46px;text-decoration:none;text-align:center;padding:4px}
+.two [aria-pressed=true],.two .f{background:var(--p);color:#fff}
+.sts{display:flex;justify-content:center;gap:4px}.sts button{width:48px;font-size:32px;line-height:1;color:#c9c9cf}.sts .o{color:var(--p)}
+.rv{padding:14px 0;border-bottom:1px solid var(--l)}.rv blockquote{margin:8px 0;padding:0;font-size:19px;font-weight:600;color:var(--p);overflow-wrap:anywhere}
+iframe{width:100%;height:175px;border:0;border-radius:10px;margin-top:4px}
+#pl{position:fixed;inset:auto 0 calc(58px + env(safe-area-inset-bottom));background:#fbfbfd;border-top:1px solid var(--l);z-index:3}
+#pl .w{display:flex;align-items:center;gap:10px;height:58px}#pl .cv{width:42px;height:42px}#pl div.in{flex:1;font-size:14px}#pl div.in>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pl button{width:44px;color:var(--p)}#pb{position:absolute;top:-1px;left:0;height:2px;background:var(--pk);width:0}
+nav{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--l);z-index:3;padding-bottom:env(safe-area-inset-bottom)}nav .w{display:flex;height:57px}
+nav button{flex:1;font-size:12px;color:var(--g);display:grid;place-items:center;align-content:center;gap:2px}nav [aria-current=page]{color:var(--p)}
+</style>
+<div id="pl" hidden><div id="pb"></div><div class="w"><span class="cv"></span><div class="in"><b></b><span class="g">Extrait fourni par iTunes</span></div><button id="pp" aria-label="Lecture ou pause"></button><button id="px" aria-label="Fermer le lecteur"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div></div>
+<nav aria-label="Menu" hidden><div class="w">
+<button data-go="feed"><svg width="25" height="25" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Fil</button>
+<button data-go="discover"><svg width="25" height="25" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></svg>Découvrir</button>
+<button id="plus" class="pk"><svg width="25" height="25" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Partager</button>
+<button data-go="me"><svg width="25" height="25" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg>Profil</button></div></nav>
+<style>
+dialog{border:0;padding:0;width:100%;max-width:600px;max-height:92dvh;margin:auto auto 0;border-radius:16px 16px 0 0;overflow:auto;color:var(--ink)}dialog::backdrop{background:#0006}
+@media(min-width:640px){dialog{margin:auto;border-radius:16px}}
+dialog .w{padding-block:16px calc(20px + env(safe-area-inset-bottom))}.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.dh button{color:var(--p)}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}.ck{display:flex;align-items:center;gap:10px;font-weight:400;font-size:16px;min-height:44px;margin:0}.ck input{width:22px;height:22px;accent-color:var(--p);flex:none}
+.er{color:var(--p);margin:10px 0;min-height:20px;font-size:14px}
+#toast{position:fixed;left:50%;bottom:140px;transform:translateX(-50%);background:#222;color:#fff;border-radius:20px;padding:10px 18px;font-size:14px;z-index:9;width:max-content;max-width:90vw}
+.au{max-width:360px;margin:auto;padding:48px 0}.au svg{display:block;margin:0 auto 14px}
+</style>
+<dialog id="ds" aria-labelledby="dst"><div class="w"><div class="dh"><h2 id="dst">Partager un son</h2><button data-x>Fermer</button></div>
+<div id="s1"><input id="sq" type="search" placeholder="Titre, artiste ou lien Apple Music" aria-label="Chercher une chanson" autocomplete="off"><p class="er" id="se" role="status"></p><div id="sr"></div></div>
+<form id="s2" hidden><div id="sp"></div><label for="st">Ce que tu en penses</label><textarea id="st" rows="3" maxlength="500" placeholder="Ce son me met dans un mood particulier…"></textarea>
+<label class="ck"><input type="checkbox" id="c1" checked>Publier dans le fil</label><label class="ck"><input type="checkbox" id="c2" checked>Ajouter à mes découvertes</label><label class="ck"><input type="checkbox" id="c3">Ajouter à ma playlist</label>
+<p class="er" role="alert"></p><button class="cta">Partager</button><button type="button" id="s0" class="pk" style="width:100%">Choisir un autre son</button></form></div></dialog>
+<dialog id="dr" aria-labelledby="drt"><form id="fr" class="w"><div class="dh"><h2 id="drt">Ton avis</h2><button type="button" data-x>Fermer</button></div>
+<div class="seg" id="rm"><button type="button" data-m="0">Commentaire</button><button type="button" data-m="1">Une parole</button></div>
+<div id="ry"><label for="rl">La parole que tu kiffes</label><input id="rl" maxlength="160" autocomplete="off" placeholder="Écris la phrase ici"></div>
+<label for="rt" id="rtl">Ton commentaire</label><textarea id="rt" rows="3" maxlength="500"></textarea><p class="er" role="alert"></p><button class="cta">Envoyer</button></form></dialog>
+<dialog id="dl" aria-labelledby="dlt"><form id="fl" class="w"><div class="dh"><h2 id="dlt">Mes vraies écoutes</h2><button type="button" data-x>Fermer</button></div>
+<p>Last.fm compte ce que tu écoutes dans Apple Music, et Kiff s’en sert pour classer ta playlist.</p><ol style="padding-left:20px"><li>Crée un compte gratuit sur last.fm.</li><li>Sur iPhone, installe une app gratuite comme FastScrobbler et relie-la à ton compte.</li><li>Écris ton nom Last.fm ici.</li></ol>
+<label for="lf">Nom d’utilisateur Last.fm</label><input id="lf" maxlength="40" autocomplete="off" autocapitalize="off"><p class="er" role="alert"></p><button class="cta">Relier mes écoutes</button></form></dialog>
+<p id="toast" role="status" hidden></p>
+<script>
+// À remplir : Supabase > Project Settings > API. Vide = mode aperçu.
+const CONFIG={url:"https://bldgsbyndvpmzfqxueet.supabase.co",key:"sb_publishable_wxfqQZMVbZi9Lwjz59hNaw_uIR6mrHz",country:"bj",lastfm:""};
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const TB=['profiles','songs','posts','library','reviews','ratings','likes','plays'],KEY={profiles:['id'],songs:['id'],posts:['id'],reviews:['id'],library:['user_id','song_id','kind'],ratings:['user_id','song_id'],likes:['user_id','post_id'],plays:['user_id','song_id']};
+const T=Object.fromEntries(TB.map(t=>[t,[]])),DEMO=!CONFIG.url;
+let sb,me=null,code='',segs={},cur=null,pick=null,rmode=0,rsong=null,full=null,lastPlay={},pend=0;
+const now=()=>new Date().toISOString(),uuid=()=>crypto.randomUUID?.()??'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16));
+let tt;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3500)};
+const same=(t,a,b)=>KEY[t].every(k=>a[k]===b[k]);
+// ---- données : on change l'écran tout de suite, puis on enregistre
+async function put(t,r){const i=T[t].findIndex(x=>same(t,x,r)),row={at:now(),...r};if(i>=0){if(t==='songs')return;T[t][i]={...T[t][i],...row}}else T[t].push(row);
+ if(!sb)return;pend++;try{const{error}=await sb.from(t).upsert(row,{onConflict:KEY[t].join(','),ignoreDuplicates:t==='songs'});if(error)throw error}finally{pend--}}
+async function del(t,r){T[t]=T[t].filter(x=>!same(t,x,r));if(t==='posts')T.likes=T.likes.filter(l=>l.post_id!==r.id);
+ if(!sb)return;pend++;try{const{error}=await sb.from(t).delete().match(Object.fromEntries(KEY[t].map(k=>[k,r[k]])));if(error)throw error}finally{pend--}}
+async function load(){if(!sb||pend)return;const R=await Promise.all(TB.map(t=>sb.from(t).select('*').order('at',{ascending:false}).limit(1000)));const bad=R.find(r=>r.error);if(bad)throw bad.error;if(pend)return;TB.forEach((t,i)=>T[t]=R[i].data)}
+const act=async f=>{try{const p=f();draw();await p}catch(e){console.error(e);toast('Pas enregistré. Vérifie ta connexion.');await load().catch(()=>{});draw()}};
+// ---- petits outils
+const song=i=>T.songs.find(s=>s.id===i)||{id:i,title:'Son',artist:'',art:'',preview:'',url:''},nm=i=>T.profiles.find(p=>p.id===i)?.username||'Quelqu’un';
+const ago=t=>{const m=(Date.now()-new Date(t))/6e4;return m<1?'à l’instant':m<60?Math.floor(m)+' min':m<1440?Math.floor(m/60)+' h':m<10080?Math.floor(m/1440)+' j':new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})};
+const has=(k,s,u=me)=>T.library.some(l=>l.user_id===u&&l.song_id===s&&l.kind===k),plays=(s,u)=>T.plays.find(p=>p.user_id===u&&p.song_id===s)?.n||0;
+const avg=s=>{const r=T.ratings.filter(x=>x.song_id===s);return r.length?{v:r.reduce((a,x)=>a+x.stars,0)/r.length,n:r.length}:null};
+const stars=n=>`<span class="st" role="img" aria-label="${n} sur 5">${'★'.repeat(n)}<em>${'★'.repeat(5-n)}</em></span>`;
+const fr=v=>v.toFixed(1).replace('.',','),desc=(a,b)=>new Date(b.at)-new Date(a.at);
+const safe=u=>/^https:\/\//.test(u||'')?u:'';
+const av=u=>`<span class="av" aria-hidden="true">${E([...nm(u)][0].toUpperCase())}</span>`;
+const NOTE='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
+const img=s=>NOTE+(safe(s.art)?`<img src="${E(s.art)}" alt="" loading="lazy" onerror="this.remove()">`:'');
+const sg=(s,sub)=>`<div class="so ca">${safe(s.art)?`<span class="bgc"><img src="${E(s.art)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>`:''}<button class="cv" data-a="play" data-i="${E(s.id)}" aria-label="Écouter ${E(s.title)}">${img(s)}<i>${PLAY}</i></button><button class="in" data-a="song" data-i="${E(s.id)}"><b>${E(s.title)}</b><span class="g s">${E(s.artist)}</span>${sub?`<span class="s g">${sub}</span>`:''}</button></div>`;
+const who=u=>`<button class="lk" data-a="user" data-i="${E(u)}"><b>${E(nm(u))}</b></button>`;
+const em=(t,b)=>`<div class="em"><p>${t}</p>${b?`<button class="cta" data-a="share">${b}</button>`:''}</div>`;
+// ---- écoutes Last.fm
+const LF={},nz=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[([].*?[)\]]/g,'').replace(/\b(feat|ft)\b.*$/,'').replace(/[^\p{L}\p{N}]/gu,'');
+async function lf(n){const u='https://ws.audioscrobbler.com/2.0/?method=user.gettoptracks&period=overall&limit=200&format=json&api_key='+encodeURIComponent(CONFIG.lastfm)+'&user='+encodeURIComponent(n),d=await(await fetch(u)).json();if(d.error)throw Object.assign(Error('lastfm'),{fr:d.error===6?'Last.fm ne connaît pas ce nom.':'Last.fm ne répond pas. Réessaie plus tard.'});return[].concat(d.toptracks?.track||[]).map(t=>({t:t.name,a:t.artist.name,n:+t.playcount}))}
+const lfOf=u=>{const n=T.profiles.find(p=>p.id===u)?.lastfm;if(!n||!CONFIG.lastfm)return null;const c=LF[n];if(!c||Date.now()-c.at>6e5){LF[n]={at:Date.now(),l:c?.l};lf(n).then(l=>{LF[n].l=l;draw()},e=>console.warn(e))}return LF[n].l||null};
+const heard=(s,u)=>{const l=lfOf(u);if(!l)return plays(s.id,u);const t=nz(s.title),a=nz(s.artist),m=l.find(x=>nz(x.t)===t&&(a.includes(nz(x.a))||nz(x.a).includes(a)));return m?m.n:0};
+async function imp(){const l=lfOf(me);if(!l)return toast('Tes écoutes arrivent. Réessaie dans un instant.');toast('J’ajoute tes sons les plus écoutés…');let k=0;
+ for(const x of l.slice(0,12)){if(T.library.some(b=>b.user_id===me&&b.kind==='playlist'&&nz(song(b.song_id).title)===nz(x.t)))continue;try{const s=(await find(x.a+' '+x.t)).find(s=>nz(s.title)===nz(x.t));if(!s)continue;await put('songs',s);await put('library',{user_id:me,song_id:s.id,kind:'playlist',via:null});k++;draw()}catch(e){console.warn(e)}}
+ toast(k?k+' son'+(k>1?'s ajoutés':' ajouté')+' à ta playlist.':'Aucun nouveau son à ajouter.')}
+// ---- écrans
+function post(p){const L=T.likes.filter(l=>l.post_id===p.id),R=T.reviews.filter(r=>r.song_id===p.song_id).length,a=avg(p.song_id),on=L.some(l=>l.user_id===me),d=has('discovery',p.song_id);
+ return `<article class="po"><div class="hd">${av(p.user_id)}<div>${who(p.user_id)}<div class="g s">${ago(p.at)}</div></div></div><p class="tx"${p.text?'':' hidden'}>${E(p.text)}</p>${sg(song(p.song_id),a?`<span class="pk">★</span> ${fr(a.v)} · ${a.n} note${a.n>1?'s':''}`:'')}
+ <div class="ac"><button class="h" data-a="like" data-i="${E(p.id)}" aria-pressed="${on}" aria-label="J’aime"><svg width="21" height="21" viewBox="0 0 24 24"><path d="M12 20S3 15 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 15 12 20 12 20z"/></svg>${L.length||''}</button>
+ <button data-a="review" data-i="${E(p.song_id)}" aria-label="Donner mon avis"><svg width="21" height="21" viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-4 4v-4H4z"/></svg>${R||''}</button>
+ <button data-a="disc" data-i="${E(p.song_id)}" data-v="${E(p.user_id)}" aria-pressed="${d}">${d?'Dans mes découvertes':'+ Découvertes'}</button>${p.user_id===me?`<button class="x" data-a="rm" data-i="${E(p.id)}">Supprimer</button>`:''}</div></article>`}
+function feed(){const ev={},posts=T.posts,add=(u,s,at,k,x)=>{const e=ev[u+'|'+s]??={u,s,at,w:{}};if(at>e.at)e.at=at;e.w[k]=x??1};
+ T.likes.forEach(l=>{const p=posts.find(p=>p.id===l.post_id);if(p&&p.user_id!==l.user_id)add(l.user_id,p.song_id,l.at,'like')});T.ratings.forEach(r=>add(r.user_id,r.song_id,r.at,'rate',r.stars));T.reviews.forEach(r=>add(r.user_id,r.song_id,r.at,'rev'));
+ T.library.forEach(l=>{if(!posts.some(p=>p.user_id===l.user_id&&p.song_id===l.song_id))add(l.user_id,l.song_id,l.at,l.kind)});
+ const row=e=>{const w=e.w,t=[w.like&&'a aimé',w.rev&&'a donné son avis sur',w.rate&&'a noté',w.discovery&&'a découvert',w.playlist&&'a mis dans sa playlist'].filter(Boolean),s=song(e.s);return `<div class="ev">${av(e.u)}<div>${who(e.u)} ${t.length>1?t.slice(0,-1).join(', ')+' et '+t.at(-1):t[0]} <button class="lk" data-a="song" data-i="${E(e.s)}"><b>${E(s.title)}</b></button> ${w.rate?stars(w.rate):''} <span class="g s">${ago(e.at)}</span></div><button class="cv" data-a="play" data-i="${E(e.s)}" aria-label="Écouter ${E(s.title)}">${img(s)}</button></div>`};
+ const all=[...posts.map(p=>({at:p.at,h:()=>post(p)})),...Object.values(ev).map(e=>({at:e.at,h:()=>row(e)}))].sort(desc).slice(0,150);
+ return all.length?all.map(x=>x.h()).join(''):em('Le fil est vide. Partage le premier son du groupe.','Partager un son')}
+const list=(L,sub,num)=>L.map((s,i)=>`<div class="li">${num?`<span class="n">${i+1}</span>`:''}${sg(s,sub?.(s))}</div>`).join('');
+function discover(){const wk=Date.now()-6048e5,mineS=new Set([...T.library.filter(l=>l.user_id===me),...T.posts.filter(p=>p.user_id===me)].map(x=>x.song_id));
+ const pts=s=>T.ratings.filter(r=>r.song_id===s.id&&new Date(r.at)>wk).reduce((a,r)=>a+r.stars-2,0)+T.likes.filter(l=>new Date(l.at)>wk&&T.posts.find(p=>p.id===l.post_id)?.song_id===s.id).length;
+ const top=T.songs.map(s=>({s,p:pts(s)})).filter(x=>x.p>0).sort((a,b)=>b.p-a.p).slice(0,10).map(x=>x.s),nw=[...new Set([...T.posts].sort(desc).map(p=>p.song_id))].filter(s=>!mineS.has(s)).slice(0,20).map(song);
+ return `<h2 class="k">Mes amis</h2><div class="fr">${T.profiles.map(p=>`<button data-a="user" data-i="${E(p.id)}">${av(p.id)}<span>${p.id===me?'Moi':E(p.username)}</span></button>`).join('')}</div>
+ <h2 class="k">Top de la semaine</h2>${top.length?list(top,s=>{const a=avg(s.id);return a?`<span class="pk">★</span> ${fr(a.v)}`:''},1):em('Notez des sons pour créer le classement.')}
+ <h2 class="k">Pas encore chez toi</h2>${nw.length?list(nw):em('Tu as déjà tout découvert.')}`}
+function user(u){if(!T.profiles.some(p=>p.id===u))return em('Ce profil n’existe pas.');const g=segs[u]||'posts',L=k=>T.library.filter(l=>l.user_id===u&&l.kind===k).sort(desc),P=T.posts.filter(p=>p.user_id===u).sort(desc),I=u===me;
+ const body={posts:()=>P.map(post).join('')||em(I?'Tu n’as encore rien partagé.':'Aucun post.',I&&'Partager un son'),
+ playlist:()=>{const s=L('playlist').map(l=>song(l.song_id)).sort((a,b)=>heard(b,u)-heard(a,u)),k=CONFIG.lastfm&&T.profiles.find(p=>p.id===u)?.lastfm;return `<p class="g s">${k?'Classée selon les vraies écoutes.':'Classée selon les écoutes lancées depuis Kiff.'}</p>${I&&CONFIG.lastfm?`<div class="ac s"><button class="pk" data-a="lfm">${k?'Changer de compte Last.fm':'Relier mes écoutes Apple Music'}</button>${k?'<button class="pk" data-a="imp">Importer mes tops</button>':''}</div>`:''}`+(s.length?list(s,x=>{const n=heard(x,u);return n?n+' écoute'+(n>1?'s':''):''},1):em('La playlist est vide.',I&&'Ajouter un son'))},
+ disc:()=>L('discovery').map(l=>`<div class="li">${sg(song(l.song_id),l.via&&l.via!==u?'Grâce à '+E(nm(l.via)):'Trouvé par '+(I?'toi':E(nm(u))))}</div>`).join('')||em('Aucune découverte pour le moment.'),
+ avis:()=>{const ids=[...new Set([...T.reviews,...T.ratings].filter(r=>r.user_id===u).sort(desc).map(r=>r.song_id))];return ids.map(s=>`<div class="rv">${sg(song(s))}${revs(s,u)}</div>`).join('')||em('Aucun avis pour le moment.')}}[g]();
+ return `<div class="pf">${av(u)}<div><h2 style="overflow-wrap:anywhere">${E(nm(u))}</h2><p class="g s">${P.length} post${P.length>1?'s':''} · ${L('discovery').length} découverte${L('discovery').length>1?'s':''}</p>${I&&!DEMO?'<button class="pk s" data-a="out">Se déconnecter</button>':''}</div></div>
+ <div class="seg">${[['posts','Posts'],['playlist','Playlist'],['disc','Découvertes'],['avis','Avis']].map(([k,t])=>`<button data-a="seg" data-i="${E(u)}" data-v="${k}" aria-pressed="${g===k}">${t}</button>`).join('')}</div>${body}`}
+function revs(s,u){const r=T.ratings.filter(x=>x.song_id===s&&(!u||x.user_id===u)),v=T.reviews.filter(x=>x.song_id===s&&(!u||x.user_id===u)).sort(desc),ids=[...new Set([...v,...r].map(x=>x.user_id))];
+ const one=x=>`${x.lyric?`<blockquote>« ${E(x.lyric)} »</blockquote>`:''}${x.text?`<p class="tx" style="margin:6px 0">${E(x.text)}</p>`:''}<span class="g s">${ago(x.at)}</span>${x.user_id===me?` <button class="lk g s" data-a="rmr" data-i="${E(x.id)}" style="margin-left:10px;padding:8px 0">Supprimer</button>`:''}`;
+ return ids.map(i=>{const n=r.find(x=>x.user_id===i)?.stars,h=v.filter(x=>x.user_id===i).map(one).join('<br>');return u?`<div style="margin-top:8px">${n?stars(n):''} ${h}</div>`:`<div class="rv"><div class="hd">${av(i)}<div>${who(i)} ${n?stars(n):''}</div></div>${h}</div>`}).join('')}
+function songV(i){const s=song(i),a=avg(i),m=T.ratings.find(r=>r.song_id===i&&r.user_id===me)?.stars||0,d=has('discovery',i),p=has('playlist',i),e=safe(s.url).replace('https://music.apple.com','https://embed.music.apple.com');
+ return `<button class="cv big" data-a="play" data-i="${E(i)}" aria-label="Écouter l’extrait">${img(s)}</button><div class="ce"><h2>${E(s.title)}</h2><p class="pk">${E(s.artist)}</p><p class="g s">${a?`★ ${fr(a.v)} sur 5 · ${a.n} note${a.n>1?'s':''}`:'Pas encore noté'}</p></div>
+ <div class="two"><button data-a="full" data-i="${E(i)}" class="f">${full===i?'Fermer le lecteur':'Écouter ici'}</button><a data-a="apple" data-i="${E(i)}" target="_blank" rel="noopener" href="${E(safe(s.url))}">Ouvrir Apple Music</a><button data-a="disc" data-i="${E(i)}" aria-pressed="${d}">${d?'Découvert':'+ Découvertes'}</button><button data-a="pl" data-i="${E(i)}" aria-pressed="${p}">${p?'Dans ma playlist':'+ Ma playlist'}</button></div>
+ ${full===i?DEMO?'<p class="g s ce">Le lecteur Apple Music s’affichera ici sur le vrai site.</p>':`<iframe title="Lecteur Apple Music" allow="autoplay *; encrypted-media *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="${E(e)}"></iframe>`:''}
+ <h3 class="ce" style="margin-top:18px">Ta note</h3><div class="sts">${[1,2,3,4,5].map(n=>`<button data-a="rate" data-i="${E(i)}" data-v="${n}" class="${n<=m?'o':''}" aria-label="${n} étoile${n>1?'s':''}" aria-pressed="${n===m}">★</button>`).join('')}</div>
+ <div class="two"><button data-a="review" data-i="${E(i)}">Commenter</button><button data-a="lyric" data-i="${E(i)}">Citer une parole</button></div><h2 class="k">Les avis</h2>${revs(i)||em('Sois le premier à donner ton avis.')}`}
+const auth=(h,b)=>`<div class="au"><svg width="76" height="76" viewBox="0 0 64 64" style="stroke:none" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#ff2d55"/><text x="31" y="47" text-anchor="middle" font-family="Kiffy,Georgia,serif" font-size="46" fill="#fff">K</text></svg><h2 class="ce${h==='Kiff'?' kf':''}">${h}</h2>${b}</div>`;
+let mode='app',html='';
+function draw(){if(mode!=='app')return;const r=location.hash.slice(1)||'feed',[k,...x]=r.split('-'),id=x.join('-');
+ if(cur!==r){cur=r;if(k!=='s'||full!==id)full=null;scrollTo(0,0)}
+ const V={feed:['Kiff',feed],discover:['Découvrir',discover],me:['Mon profil',()=>user(me)],u:[nm(id),()=>user(id)],s:['Son',()=>songV(id)]}[k]||['Kiff',feed];
+ $('ttl').textContent=V[0];$('ttl').className=V[0]==='Kiff'?'kf':'';$('back').hidden=!(k==='u'||k==='s');$('back').nextElementSibling.hidden=!$('back').hidden;document.querySelectorAll('nav [data-go]').forEach(b=>b.dataset.go===k?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ const h=V[1]();if(h===html)return;const f=document.activeElement?.dataset,fr=$('app').querySelector('iframe'),keep=fr&&full;
+ if(keep&&h.includes('<iframe')){// ne pas couper la musique : on remplace tout sauf le lecteur
+  const n=document.createElement('div');n.innerHTML=h;const o=$('app'),a=[...n.childNodes],i=a.findIndex(x=>x.tagName==='IFRAME');[...o.childNodes].forEach(x=>x!==fr&&x.remove());fr.before(...a.slice(0,i));fr.after(...a.slice(i+1))}
+ else $('app').innerHTML=h;html=h;
+ if(f?.a)[...$('app').querySelectorAll('[data-a]')].find(b=>b.dataset.a===f.a&&b.dataset.i===f.i&&b.dataset.v===f.v)?.focus({preventScroll:true})}
+const go=h=>{if(location.hash==='#'+h)draw();else location.hash=h};addEventListener('hashchange',draw);
+// ---- écoute
+const au=new Audio();let ps=null;
+const count=i=>{if(Date.now()-(lastPlay[i]||0)<3e4)return;lastPlay[i]=Date.now();act(()=>put('plays',{user_id:me,song_id:i,n:plays(i,me)+1,at:now()}))};
+const pui=()=>$('pp').innerHTML=au.paused?`<svg width="24" height="24" viewBox="0 0 24 24" style="fill:currentColor"><path d="M7 4l13 8-13 8z"/></svg>`:`<svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>`;
+function play(i){const s=song(i);if(!safe(s.preview)){DEMO?toast('L’extrait se lancera ici sur le vrai site.'):toast('Pas d’extrait. Ouvre-le dans Apple Music.');if(DEMO)count(i);return}
+ if(ps===i){au.paused?au.play():au.pause();return}ps=i;au.src=s.preview;au.play().then(()=>count(i)).catch(()=>toast('L’extrait ne se lance pas.'));$('pl').hidden=false;$('pl').querySelector('.cv').innerHTML=img(s);$('pl').querySelector('b').textContent=s.title+' – '+s.artist}
+au.onplay=au.onpause=au.onended=pui;au.ontimeupdate=()=>$('pb').style.width=(au.currentTime/(au.duration||30)*100)+'%';
+$('pp').onclick=()=>au.paused?au.play():au.pause();$('px').onclick=()=>{au.pause();ps=null;$('pl').hidden=true};
+// ---- recherche Apple
+const lim=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(Error('délai')),ms))]);
+const jsonp=u=>new Promise((ok,ko)=>{const n='kf'+Date.now()+Math.floor(Math.random()*1e4),s=document.createElement('script');window[n]=d=>{ok(d);s.remove();delete window[n]};s.onerror=()=>{ko(Error('jsonp'));s.remove()};s.src=u+'&callback='+n;document.head.append(s)});
+async function apple(q,cc){const u=q.startsWith('id:')?`https://itunes.apple.com/lookup?entity=song&limit=60&country=${cc}&id=${q.slice(3)}`:`https://itunes.apple.com/search?media=music&entity=song&limit=20&country=${cc}&term=${encodeURIComponent(q)}`;
+ for(const f of[()=>fetch(u).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}),()=>jsonp(u),async()=>{if(!sb)throw Error('hors ligne');const{data,error}=await sb.rpc('apple_search',{q,cc});if(error)throw error;return data}])try{const d=await lim(f(),6e3);if(d?.results)return d.results}catch(e){console.warn('Recherche Apple',e)}
+ throw Error('apple')}
+async function find(q){let cc=CONFIG.country;const m=q.match(/https:\/\/(?:geo\.|embed\.)?(?:music|itunes)\.apple\.com\/([a-z]{2})?\/?[^\s]*/);
+ if(m){const u=new URL(m[0]),id=u.searchParams.get('i')||u.pathname.match(/\/(?:id)?(\d+)\/?$/)?.[1];if(!id)throw Error('lien');q='id:'+id;cc=m[1]||cc}
+ let r=await apple(q,cc);const F=r=>r.filter(x=>x.kind==='song'&&/^https:\/\/(music|itunes)\.apple\.com\//.test(x.trackViewUrl));let L=F(r);if(!L.length&&cc!=='fr')L=F(await apple(q,'fr'));
+ return L.map(x=>({id:String(x.trackId),title:x.trackName,artist:x.artistName,art:(x.artworkUrl100||'').replace(/^http:/,'https:').replace('100x100','600x600'),preview:(x.previewUrl||'').replace(/^http:/,'https:'),url:x.trackViewUrl.replace('https://itunes.','https://music.')}))}
+let sn=0,sd,res=[];
+$('sq').oninput=()=>{clearTimeout(sd);const q=$('sq').value.trim(),n=++sn;if(q.length<2){$('sr').innerHTML='';$('se').textContent='';return}sd=setTimeout(async()=>{$('se').textContent='Recherche…';
+ try{if(DEMO)res=T.songs.filter(s=>(s.title+s.artist).toLowerCase().includes(q.toLowerCase()));else res=await find(q);if(n!==sn)return;$('se').textContent=res.length?'':DEMO?'L’aperçu ne connaît que ses propres sons. Essaie « love » ou « powfu ».':'Aucun son trouvé.'}
+ catch(e){if(n!==sn)return;res=[];$('se').textContent=e.message==='lien'?'Colle le lien d’une chanson ou d’un album, pas d’une playlist.':'Apple Music ne répond pas. Réessaie dans une minute.'}
+ $('sr').innerHTML=res.map((s,i)=>`<div class="li"><button class="so" data-r="${i}"><span class="cv">${img(s)}</span><span class="in"><b>${E(s.title)}</b><span class="g s">${E(s.artist)}</span></span></button></div>`).join('')},500)};
+$('sr').onclick=e=>{const b=e.target.closest('[data-r]');if(b)choose(res[b.dataset.r])};
+function choose(s){pick=s;$('s1').hidden=!!s;$('s2').hidden=!s;if(s){$('sp').innerHTML=`<div class="so"><span class="cv">${img(s)}</span><span class="in"><b>${E(s.title)}</b><span class="g s">${E(s.artist)}</span></span></div>`;$('st').focus()}else $('sq').focus()}
+$('s0').onclick=()=>choose(null);
+const share=()=>{$('s2').reset();$('s2').querySelector('.er').textContent='';$('sq').value='';$('sr').innerHTML='';$('se').textContent='';$('ds').showModal();choose(null)};
+$('plus').onclick=share;
+const send=(f,run)=>f.addEventListener('submit',async e=>{e.preventDefault();const er=f.querySelector('.er'),b=f.querySelector('.cta');if(b.disabled)return;er.textContent='';b.disabled=true;try{const m=await run();if(m)er.textContent=m}catch(x){console.error(x);er.textContent=x.fr||'Pas enregistré. Vérifie ta connexion et réessaie.';load().then(draw,()=>{})}b.disabled=false});
+send($('s2'),async()=>{const s=pick,P=$('c1').checked,D=$('c2').checked,L=$('c3').checked;if(!P&&!D&&!L)return 'Choisis au moins un endroit.';await put('songs',s);
+ if(D&&!has('discovery',s.id))await put('library',{user_id:me,song_id:s.id,kind:'discovery',via:null});if(L)await put('library',{user_id:me,song_id:s.id,kind:'playlist',via:null});if(P)await put('posts',{id:uuid(),user_id:me,song_id:s.id,text:$('st').value.trim()});
+ $('ds').close();if(P)go('feed');else{segs[me]=L?'playlist':'disc';go('me')}draw();toast('C’est partagé.')});
+const rset=m=>{rmode=m;document.querySelectorAll('#rm button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m));$('ry').hidden=!m;$('rtl').textContent=m?'Pourquoi tu la kiffes (facultatif)':'Ton commentaire'};
+$('rm').onclick=e=>{if(e.target.dataset.m)rset(+e.target.dataset.m)};
+const review=(i,m)=>{rsong=i;$('fr').reset();$('fr').querySelector('.er').textContent='';rset(m);$('drt').textContent=song(i).title;$('dr').showModal();$(m?'rl':'rt').focus()};
+send($('fr'),async()=>{const lyric=rmode?$('rl').value.trim():'',text=$('rt').value.trim();if(rmode?!lyric:!text)return rmode?'Écris la parole.':'Écris ton commentaire.';await put('reviews',{id:uuid(),user_id:me,song_id:rsong,text,lyric});$('dr').close();draw();toast('Avis ajouté.')});
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+send($('fl'),async()=>{const n=$('lf').value.trim();if(!n)return 'Écris ton nom Last.fm.';const l=await lf(n);const{error}=await sb.from('profiles').update({lastfm:n}).eq('id',me);if(error)throw error;LF[n]={at:Date.now(),l};T.profiles.find(p=>p.id===me).lastfm=n;$('dl').close();draw();toast('Tes écoutes sont reliées.')});
+// ---- clics
+const lib=(k,i,via)=>act(()=>has(k,i)?del('library',{user_id:me,song_id:i,kind:k}):put('library',{user_id:me,song_id:i,kind:k,via:via&&via!==me?via:null}));
+let sure=null;
+$('app').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,i,v}=b.dataset;
+ const twice=f=>{if(sure===i)f();else{sure=i;b.textContent='Confirmer ?';setTimeout(()=>{if(sure===i){sure=null;html='';draw()}},3000)}};
+ ({play:()=>play(i),song:()=>go('s-'+i),user:()=>go(i===me?'me':'u-'+i),share,imp,lfm:()=>{$('lf').value=T.profiles.find(p=>p.id===me)?.lastfm||'';$('dl').showModal()},like:()=>act(()=>T.likes.some(l=>l.post_id===i&&l.user_id===me)?del('likes',{user_id:me,post_id:i}):put('likes',{user_id:me,post_id:i})),
+ review:()=>review(i,0),lyric:()=>review(i,1),disc:()=>lib('discovery',i,v||[...T.posts].filter(p=>p.song_id===i&&p.user_id!==me).sort(desc).at(-1)?.user_id),pl:()=>lib('playlist',i),
+ seg:()=>{segs[i]=v;draw()},full:()=>{full=full===i?null:i;if(full){au.pause();count(i)}draw()},apple:()=>{count(i)},
+ rate:()=>act(()=>T.ratings.some(r=>r.user_id===me&&r.song_id===i&&r.stars===+v)?del('ratings',{user_id:me,song_id:i}):put('ratings',{user_id:me,song_id:i,stars:+v,at:now()})),
+ rm:()=>twice(()=>act(()=>del('posts',{id:i}))),rmr:()=>twice(()=>act(()=>del('reviews',{id:i}))),out:async()=>{await sb.auth.signOut();location.hash='';location.reload()}})[a]?.()};
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)};
+$('back').onclick=()=>history.length>1?history.back():go('feed');
+$('inv').onclick=async()=>{if(DEMO)return toast('Le lien d’invitation sera prêt sur le vrai site.');if(!code)return;const l=location.origin+location.pathname+'?code='+code;
+ try{if(navigator.share)await navigator.share({title:'Kiff',text:'Rejoins-nous sur Kiff pour partager nos sons :',url:l});else{await navigator.clipboard.writeText(l);toast('Lien d’invitation copié.')}}catch(e){if(e.name!=='AbortError')toast('Code du groupe : '+code)}};
+// ---- entrée
+function screen(m,h){mode=m;html='';$('app').innerHTML=h;document.querySelector('nav').hidden=true;$('inv').hidden=true}
+function login(){screen('auth',auth('Kiff',`<p class="ce g">Les sons que tes amis kiffent.</p><form id="fa"><label for="em">E-mail</label><input id="em" type="email" autocomplete="email" required><label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password" minlength="6" required><p class="er" role="alert"></p><button class="cta">Se connecter</button><button type="button" id="nw" class="pk" style="width:100%">Créer mon compte</button></form>`));
+ let nw=/[?&]code=/.test(location.search);const set=()=>{$('fa').querySelector('.cta').textContent=nw?'Créer mon compte':'Se connecter';$('nw').textContent=nw?'J’ai déjà un compte':'Créer mon compte';$('pw').autocomplete=nw?'new-password':'current-password'};set();$('nw').onclick=()=>{nw=!nw;set()};
+ send($('fa'),async()=>{const c={email:$('em').value.trim(),password:$('pw').value},{data,error}=await(nw?sb.auth.signUp(c):sb.auth.signInWithPassword(c));
+  if(error)return error.code==='user_already_exists'?'Ce compte existe déjà. Connecte-toi.':error.code==='invalid_credentials'?'E-mail ou mot de passe incorrect.':error.code==='weak_password'?'Choisis un mot de passe plus long.':error.code==='email_not_confirmed'?'Confirme d’abord ton e-mail.':'Connexion impossible : '+error.message;
+  if(!data.session)return 'Regarde tes e-mails pour confirmer ton compte, puis connecte-toi.';await enter(data.session.user.id)})}
+function join(){screen('join',auth('Rejoindre le groupe',`<form id="fj"><label for="un">Ton pseudo</label><input id="un" minlength="2" maxlength="24" autocomplete="off" required><label for="cd">Code du groupe</label><input id="cd" autocomplete="off" value="${E(new URLSearchParams(location.search).get('code')||'')}"><p class="g s" style="margin-top:6px">Tu crées le groupe ? Laisse le code vide.</p><p class="er" role="alert"></p><button class="cta">Entrer</button></form>`));
+ send($('fj'),async()=>{const{error}=await sb.rpc('join_group',{p_code:$('cd').value,p_username:$('un').value});if(error)return /bad_code/.test(error.message)?'Ce code n’est pas le bon.':error.code==='23505'?'Ce pseudo est déjà pris.':'Impossible d’entrer : '+error.message;await enter(me)})}
+async function enter(u){me=u;const{data,error}=await sb.from('profiles').select('id').eq('id',u).maybeSingle();if(error)throw error;if(!data)return join();
+ await load();code=(await sb.rpc('invite_code')).data||'';if(location.search)history.replaceState(null,'',location.pathname+location.hash);open()}
+function open(){mode='app';document.querySelector('nav').hidden=false;$('inv').hidden=false;html='';draw()}
+function demo(){$('demo').hidden=false;me='moi';const h=n=>new Date(Date.now()-n*36e5).toISOString(),S=[['d1','death bed (coffee for your head)','Powfu, beabadoobee'],['d2','Essence','Wizkid, Tems'],['d3','Last Last','Burna Boy'],['d4','love nwantiti','CKay'],['d5','Calm Down','Rema'],['d6','Free Mind','Tems']];
+ T.profiles=[['moi','Boladé'],['a','Kévin'],['b','Ama'],['c','Yanis']].map(([id,username])=>({id,username,at:h(99)}));T.songs=S.map(([id,title,artist])=>({id,title,artist,art:'',preview:'',url:'https://music.apple.com/bj/search?term='+encodeURIComponent(title),at:h(90)}));
+ const P=(id,user_id,song_id,n,text)=>({id,user_id,song_id,text,at:h(n)}),L=(user_id,song_id,kind,n,via=null)=>({user_id,song_id,kind,via,at:h(n)}),R=(user_id,song_id,stars,n)=>({user_id,song_id,stars,at:h(n)});
+ T.posts=[P('p1','moi','d1',.4,'Un son mélancolique qui me met dans un mood particulier. Je l’écoute tout le temps.'),P('p2','b','d6',5,'À écouter la nuit, casque sur les oreilles.'),P('p3','a','d3',26,'Le refrain ne me lâche plus depuis hier.')];
+ T.library=[L('moi','d1','playlist',.4),L('moi','d1','discovery',.4),L('moi','d2','playlist',70),L('moi','d5','playlist',72),L('b','d1','discovery',.2,'moi'),L('c','d4','discovery',9),L('b','d6','playlist',5),L('a','d3','playlist',26)];
+ T.ratings=[R('b','d1',5,.2),R('a','d1',4,.3),R('c','d6',5,4),R('moi','d3',4,20)];T.reviews=[{id:'r1',user_id:'b',song_id:'d1',text:'Waouh, j’ai kiffé. Bon mood.',lyric:'',at:h(.2)},{id:'r2',user_id:'a',song_id:'d1',text:'Ce passage est trop doux.',lyric:'La parole que tu cites s’affiche comme ça',at:h(.3)}];
+ T.likes=[{user_id:'b',post_id:'p1',at:h(.2)},{user_id:'c',post_id:'p2',at:h(4)}];T.plays=[['d1',14],['d2',9],['d5',3]].map(([song_id,n])=>({user_id:'moi',song_id,n,at:h(1)}));open()}
+pui();
+(async()=>{if(DEMO)return demo();try{await new Promise((ok,ko)=>{if(window.supabase)return ok();const s=document.createElement('script');s.src='supabase.js';s.onload=ok;s.onerror=ko;document.head.append(s)});sb=supabase.createClient(CONFIG.url,CONFIG.key);const{data}=await sb.auth.getSession();if(data.session)await enter(data.session.user.id);else login()}
+ catch(e){console.error(e);screen('err',em('Kiff ne répond pas. Vérifie ta connexion, puis recharge la page.'));return}})();
+setInterval(()=>{if(!DEMO&&mode==='app'&&!document.hidden)load().then(draw,()=>{})},30000);
+document.addEventListener('visibilitychange',()=>{if(!DEMO&&mode==='app'&&!document.hidden)load().then(draw,()=>{})});
+}
+</script></body></html>
